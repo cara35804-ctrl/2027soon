@@ -1,0 +1,6 @@
+{
+  "name": "New Year 2027 Countdown",
+  "description": "A live New Year 2027 countdown in Cambodia time (UTC+7) featuring realistic canvas fireworks, sound effects, celebratory music, and midnight confetti.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

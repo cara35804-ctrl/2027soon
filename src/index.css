@@ -1,0 +1,414 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", "Kantumruy Pro", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Kantumruy Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #03040b;
+    color: #f5f3ee;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  button,
+  a,
+  input[type='range'] {
+    touch-action: manipulation;
+  }
+}
+
+.lang-km {
+  font-family: "Kantumruy Pro", "Plus Jakarta Sans", sans-serif;
+}
+
+.lang-km [class*="tracking-"] {
+  letter-spacing: 0.01em !important;
+}
+
+/* Deep midnight sky gradient layered beneath canvas */
+.sky-backdrop {
+  background:
+    radial-gradient(ellipse 85% 60% at 50% -8%, rgba(84, 46, 148, 0.42), transparent 62%),
+    radial-gradient(ellipse 70% 50% at 85% 22%, rgba(28, 56, 128, 0.36), transparent 60%),
+    radial-gradient(ellipse 55% 40% at 15% 78%, rgba(168, 118, 34, 0.14), transparent 65%),
+    linear-gradient(180deg, #020309 0%, #060c24 38%, #170f33 72%, #03040b 100%);
+}
+
+/* Moving galaxy nebula orbs rendered with radial gradients (no Gaussian blur lag) */
+@keyframes auroraDrift {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(-4%, -2%, 0) scale(1);
+    opacity: 0.45;
+  }
+}
+
+.aurora-orb-purple {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(116, 62, 208, 0.28) 0%,
+    rgba(76, 40, 137, 0.12) 42%,
+    rgba(0, 0, 0, 0) 72%
+  );
+}
+
+.aurora-orb-blue {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(38, 92, 198, 0.24) 0%,
+    rgba(24, 56, 128, 0.1) 45%,
+    rgba(0, 0, 0, 0) 72%
+  );
+}
+
+.aurora-layer {
+  animation: auroraDrift 22s ease-in-out infinite;
+}
+
+.aurora-layer-alt {
+  animation: auroraDrift 28s ease-in-out infinite reverse;
+}
+
+/* 3D metallic gold display text */
+.gold-text {
+  background: linear-gradient(
+    180deg,
+    #fff9e6 0%,
+    #f9d982 28%,
+    #d49a33 56%,
+    #fae29d 78%,
+    #b67b1d 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-3d-wrap {
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65))
+    drop-shadow(0 0 22px rgba(245, 199, 107, 0.22));
+}
+
+.goodbye-glow {
+  text-shadow: 0 0 22px rgba(245, 199, 107, 0.38);
+}
+
+/* Borderless minimalist luxury countdown typography */
+.countdown-digit-glow {
+  text-shadow:
+    0 4px 22px rgba(0, 0, 0, 0.65),
+    0 0 28px rgba(246, 208, 119, 0.34),
+    0 0 60px rgba(167, 139, 250, 0.18);
+}
+
+.countdown-digit-urgent {
+  text-shadow:
+    0 4px 22px rgba(0, 0, 0, 0.65),
+    0 0 36px rgba(248, 212, 118, 0.68),
+    0 0 72px rgba(245, 199, 107, 0.34);
+}
+
+.countdown-separator {
+  text-shadow: 0 0 18px rgba(246, 208, 119, 0.32);
+}
+
+/* Glass floating panels (Music Player & Settings) */
+.luxury-panel {
+  background:
+    radial-gradient(ellipse 100% 70% at 15% 0%, rgba(139, 92, 246, 0.16), transparent 60%),
+    linear-gradient(165deg, rgba(20, 22, 48, 0.92) 0%, rgba(9, 10, 24, 0.95) 100%);
+  border: 1px solid rgba(245, 199, 107, 0.28);
+  box-shadow:
+    0 22px 50px -14px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 244, 214, 0.18);
+}
+
+/* Custom gold range slider */
+.gold-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  outline: none;
+  cursor: pointer;
+}
+
+.gold-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff6da, #d99f32);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 10px rgba(245, 199, 107, 0.55);
+  cursor: pointer;
+}
+
+.gold-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff6da, #d99f32);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 10px rgba(245, 199, 107, 0.55);
+  cursor: pointer;
+}
+
+/* Digit tick transition */
+@keyframes digitPop {
+  0% {
+    transform: translateY(-6px) scale(1.03);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.digit-tick {
+  animation: digitPop 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Giant final 10-second zoom-in animation */
+@keyframes finalTenZoom {
+  0% {
+    transform: scale(0.76);
+    opacity: 1;
+  }
+  26% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  88% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.1);
+    opacity: 0.92;
+  }
+}
+
+.final-ten-zoom {
+  animation: finalTenZoom 960ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Celebration headline arrival */
+@keyframes celebrationReveal {
+  0% {
+    transform: translateY(20px) scale(0.94);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.celebration-enter {
+  animation: celebrationReveal 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.celebration-enter-delay {
+  animation: celebrationReveal 900ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+}
+
+.celebration-enter-late {
+  animation: celebrationReveal 800ms cubic-bezier(0.16, 1, 0.3, 1) 420ms both;
+}
+
+/* Equalizer music bar animation */
+@keyframes eqBar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqBar 900ms ease-in-out infinite;
+}
+
+.eq-bar-2 {
+  animation-delay: 180ms;
+  animation-duration: 760ms;
+}
+
+.eq-bar-3 {
+  animation-delay: 340ms;
+  animation-duration: 1020ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-layer,
+  .aurora-layer-alt,
+  .digit-tick,
+  .final-ten-zoom,
+  .celebration-enter,
+  .celebration-enter-delay,
+  .celebration-enter-late,
+  .eq-bar {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* iOS notch / Dynamic Island / home indicator safe-area helpers */
+.safe-header {
+  padding-top: max(0.875rem, env(safe-area-inset-top));
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+@media (min-width: 640px) {
+  .safe-header {
+    padding-top: max(1.25rem, env(safe-area-inset-top));
+    padding-left: max(2rem, env(safe-area-inset-left));
+    padding-right: max(2rem, env(safe-area-inset-right));
+  }
+}
+
+.safe-main {
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+  padding-bottom: max(6.75rem, calc(5.75rem + env(safe-area-inset-bottom)));
+}
+
+@media (min-width: 640px) {
+  .safe-main {
+    padding-left: max(2rem, env(safe-area-inset-left));
+    padding-right: max(2rem, env(safe-area-inset-right));
+    padding-bottom: max(4.25rem, calc(3rem + env(safe-area-inset-bottom)));
+  }
+}
+
+.safe-footer {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+
+.safe-music-dock {
+  bottom: max(0.75rem, env(safe-area-inset-bottom));
+  left: max(0.75rem, env(safe-area-inset-left));
+  right: max(0.75rem, env(safe-area-inset-right));
+}
+
+@media (min-width: 640px) {
+  .safe-music-dock {
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
+    right: max(1.25rem, env(safe-area-inset-right));
+    left: auto;
+  }
+}
+
+/* Short-viewport phone landscape polish (e.g., 844x390 rotated iPhone) */
+@media (max-height: 500px) and (orientation: landscape) {
+  .safe-header {
+    padding-top: max(0.45rem, env(safe-area-inset-top));
+    padding-bottom: 0.25rem;
+  }
+
+  .safe-main {
+    padding-top: 0.15rem;
+    padding-bottom: max(3.9rem, calc(3.5rem + env(safe-area-inset-bottom)));
+    justify-content: flex-start;
+  }
+
+  .landscape-title {
+    font-size: clamp(1.6rem, 7.2vh, 2.25rem) !important;
+    margin-top: 0.1rem !important;
+    line-height: 1.05 !important;
+  }
+
+  .landscape-subtitle {
+    display: none;
+  }
+
+  .landscape-tight-mt {
+    margin-top: 0.55rem !important;
+  }
+
+  .landscape-countdown {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: baseline !important;
+    justify-content: center !important;
+    max-width: 680px !important;
+    gap: 0.75rem !important;
+  }
+
+  .landscape-unit {
+    min-width: 4.5rem !important;
+    padding: 0 !important;
+  }
+
+  .landscape-digit {
+    font-size: clamp(2.1rem, 13.5vh, 3.35rem) !important;
+  }
+
+  .landscape-label {
+    margin-top: 0.25rem !important;
+    font-size: 0.625rem !important;
+  }
+
+  .landscape-countdown .countdown-separator {
+    font-size: 2.1rem !important;
+    transform: translateY(-0.25rem) !important;
+  }
+
+  .landscape-controls button {
+    min-height: 36px !important;
+    padding-top: 0.35rem !important;
+    padding-bottom: 0.35rem !important;
+    font-size: 0.75rem !important;
+  }
+
+  .landscape-hide-footer {
+    display: none !important;
+  }
+
+  .landscape-music-bar {
+    bottom: max(0.4rem, env(safe-area-inset-bottom)) !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%);
+    width: auto !important;
+    min-width: min(520px, calc(100vw - 2rem));
+    max-width: calc(100vw - 2rem) !important;
+    padding: 0.35rem 0.75rem !important;
+    border-radius: 999px !important;
+  }
+
+  .landscape-music-bar > div:nth-child(2) {
+    display: none !important;
+  }
+}
